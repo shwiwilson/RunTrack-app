@@ -14,8 +14,12 @@ if (standalone) {
     step.hidden = step.dataset.platform !== platform;
   }
   let prompt;
+  let installed = false;
+  const manualInstall = 'Follow the steps below to install from your browser menu.';
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
+    if (installed) return;
+    status.textContent = '';
     prompt = event;
     installButton.hidden = false;
   });
@@ -26,12 +30,16 @@ if (standalone) {
     installButton.hidden = true;
     try {
       const result = await current.prompt();
-      if (result.outcome === 'accepted') status.textContent = 'Check your home screen or app list.';
+      if (installed || prompt) return;
+      status.textContent = result?.outcome === 'accepted'
+        ? 'Check your home screen or app list.'
+        : manualInstall;
     } catch {
-      status.textContent = 'Use your browser’s install option below.';
+      if (!installed && !prompt) status.textContent = manualInstall;
     }
   });
   window.addEventListener('appinstalled', () => {
+    installed = true;
     prompt = null;
     installButton.hidden = true;
     status.textContent = 'Installed. Open the app from your home screen or app list.';
