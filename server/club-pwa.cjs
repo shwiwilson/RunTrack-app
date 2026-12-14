@@ -155,6 +155,8 @@ async function appPage(club) {
   const source = await fs.readFile(shellTemplate, 'utf8');
   return source
     .replace('$FLUTTER_BASE_HREF', '/')
+    .replace('<h1>RunTrack</h1>', () => '<h1>' + name + '</h1>')
+    .replace('Opening RunTrack…', () => 'Opening ' + name + '…')
     .replace('<title>RunTrack</title>', () => '<title>' + name + '</title>')
     .replace('name="apple-mobile-web-app-title" content="RunTrack"', () =>
       'name="apple-mobile-web-app-title" content="' + name + '"')

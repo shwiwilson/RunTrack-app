@@ -102,6 +102,11 @@ test('the installed start URL serves Flutter with the same manifest and icon', a
   const html = await response.text();
   assert.match(html, /<base href="\/">/);
   assert.match(html, /<title>Tyne Bridge Harriers<\/title>/);
+  assert.match(html, /<h1>Tyne Bridge Harriers<\/h1>/);
+  assert.match(html, /Opening Tyne Bridge Harriers…/);
+  const other = await (await fetch(base + '/club/another-club/app')).text();
+  assert.doesNotMatch(other, /<script>alert/);
+  assert.match(other, /<h1>&lt;script&gt;alert/);
   assert.match(html, /href="\/club\/tyne-bridge-harriers\/manifest.webmanifest"/);
   assert.match(html, /src="flutter_bootstrap.js"/);
   const fallback = await fetch(base + '/club/missing/app', { redirect: 'manual' });
